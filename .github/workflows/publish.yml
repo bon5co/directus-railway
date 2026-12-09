@@ -1,6 +1,11 @@
 name: publish
 
+# Upstream publishes a rolling `12` tag, so the Dockerfile builds FROM it directly. The weekly
+# schedule rebuilds, which re-pulls `12` and moves ghcr.io/bon5co/directus-railway:12 to the
+# newest Directus 12.x.y. A new major (13) is not followed: that needs a human read of its changes.
 on:
+  schedule:
+    - cron: '0 3 * * 1'
   push:
     branches: [main]
     tags: ['v*']
@@ -24,7 +29,8 @@ jobs:
         with:
           context: .
           push: true
+          pull: true
           provenance: false
           tags: |
-            ghcr.io/bon5co/directus-railway:12.3.0
+            ghcr.io/bon5co/directus-railway:12
             ghcr.io/bon5co/directus-railway:latest
