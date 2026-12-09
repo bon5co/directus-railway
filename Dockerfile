@@ -21,7 +21,10 @@ RUN apk add --no-cache su-exec
 COPY railway-entrypoint.sh /usr/local/bin/railway-entrypoint.sh
 RUN chmod +x /usr/local/bin/railway-entrypoint.sh
 
-ENV STORAGE_LOCATIONS="local" \
+# DB_CLIENT is baked in, not a template variable: a literal variable publishes as a required blank
+# (templateGenerate drops literals), and the deploy form must be submittable empty.
+ENV DB_CLIENT="pg" \
+    STORAGE_LOCATIONS="local" \
     STORAGE_LOCAL_DRIVER="local" \
     STORAGE_LOCAL_ROOT="/directus/uploads" \
     EXTENSIONS_PATH="/directus/extensions" \
