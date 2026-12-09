@@ -11,7 +11,8 @@
 #   2. Railway mounts volumes owned by uid 0 while this image runs as `node`
 #      (uid 1000), so a volume mounted on the uploads directory is not writable
 #      by the process that has to write to it.
-FROM directus/directus:12.3.0
+# upstream: directus/directus
+FROM directus/directus:12
 
 USER root
 

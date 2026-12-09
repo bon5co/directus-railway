@@ -6,9 +6,10 @@
 
 Wrapper image for deploying [Directus](https://directus.io) on
 [Railway](https://railway.com). Published as
-`ghcr.io/bon5co/directus-railway:12.3.0`.
+`ghcr.io/bon5co/directus-railway:12`, rebuilt weekly so it follows
+the newest `directus/directus:12` release.
 
-It is `directus/directus:12.3.0` plus a boot script that fixes two things the
+It is `directus/directus:12` (the rolling 12 line) plus a boot script that fixes two things the
 platform breaks.
 
 ## An administrator actually exists
